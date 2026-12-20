@@ -990,6 +990,8 @@ function openTuner() {
   $('#tuner').hidden = false;
   history.pushState({ tab: state.tab, tuner: true }, '');
   renderTunerStrings(null);
+  // Start listening straight away (opened by a tap, so the mic may be used).
+  if (!tuner) startTuner();
 }
 
 function closeTuner({ fromBack = false } = {}) {
@@ -1006,7 +1008,7 @@ function stopTuner() {
   $('#tStart').textContent = '🎙 Start listening';
   $('#tStart').classList.remove('on');
   showReading(null);
-  $('#tMsg').textContent = 'Tap Start, then play one string.';
+  $('#tMsg').textContent = 'Paused. Tap Start listening to continue.';
 }
 
 async function startTuner() {
