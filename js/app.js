@@ -1098,7 +1098,8 @@ function setupTuner() {
   $('#logoTuner').addEventListener('click', openTuner);
   $('#openTuner').addEventListener('click', openTuner);
   $('#closeTuner').addEventListener('click', () => closeTuner());
-  $('#tuner').addEventListener('click', (e) => { if (e.target.id === 'tuner') closeTuner(); });
+  // (Tapping the dimmed area no longer closes the tuner: too easy to brush
+  // while holding the guitar. Use ✕ or the Back button.)
   $('#tStart').addEventListener('click', startTuner);
   document.addEventListener('visibilitychange', () => { if (document.hidden && tuner) stopTuner(); if (document.hidden && chordListener) stopListening(); });
 }
@@ -1127,9 +1128,17 @@ if ('serviceWorker' in navigator && location.protocol !== 'file:') {
   // When a new version takes over, reload once so every file is from the same version.
   const hadController = Boolean(navigator.serviceWorker.controller);
   let reloaded = false;
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || reloaded) return;
+  // Never reload while the tuner, Listen or the metronome is in use: wait
+  // until they're finished, then apply the update.
+  const busy = () => tunerOpen() || awakeFor.size > 0;
+  const reloadWhenIdle = () => {
+    if (reloaded) return;
+    if (busy()) { setTimeout(reloadWhenIdle, 1500); return; }
     reloaded = true;
     location.reload();
+  };
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (!hadController) return;
+    reloadWhenIdle();
   });
 }
