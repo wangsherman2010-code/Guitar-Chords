@@ -401,7 +401,14 @@ body.bar-collapsed .fab { display: flex; }
 .tstrings button.target { border-color: var(--third); box-shadow: 0 0 0 2px var(--third) inset; }
 .tstrings button.locked { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .tstrings button.locked small { color: inherit; }
-.tstrings button.done::after { content: '✓'; font-size: 0.7rem; color: var(--seventh); }
+.tstrings button { position: relative; }
+/* In tune: the whole button turns green with a bold tick. */
+.tstrings button.done { background: var(--seventh); border-color: var(--seventh); color: #fff; }
+.tstrings button.done small { color: rgba(255, 255, 255, 0.9); }
+.tstrings button.done::after { content: '✓'; font-size: 1.05rem; font-weight: 900; line-height: 1; margin-top: 2px; color: #fff; }
+.tstrings button.done.target { box-shadow: 0 0 0 3px var(--third) inset; }
+.tstrings button.done.locked { box-shadow: 0 0 0 3px var(--accent) inset; }
+.tdone { text-align: center; font-weight: 700; color: var(--seventh); min-height: 1.3em; margin: 2px 0 4px; }
 .tsmall { font-size: 0.8rem; }
 .tstart { width: 100%; padding: 12px; font-size: 1rem; }
 .tstart.on { background: var(--root); color: #fff; }

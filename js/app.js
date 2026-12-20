@@ -1040,7 +1040,7 @@ function renderTunerStrings(targetIdx) {
     b.innerHTML = `${st.name}<small>${st.label.split(' ')[1]}</small>`;
     if (i === tunerLock) b.classList.add('locked');
     else if (i === targetIdx) b.classList.add('target');
-    if (tunedOk.has(i)) b.classList.add('done');
+    if (tunedOk.has(i)) { b.classList.add('done'); b.setAttribute('aria-label', `${st.label}, in tune`); }
     b.addEventListener('click', () => {
       tunerLock = tunerLock === i ? null : i;
       if (tuner) tuner.setLock(tunerLock === null ? null : STRINGS[tunerLock].midi);
@@ -1049,6 +1049,8 @@ function renderTunerStrings(targetIdx) {
     });
     return b;
   }));
+  const n = tunedOk.size;
+  $('#tDone').textContent = n === 6 ? '✓ All 6 strings in tune' : n ? `✓ ${n} of 6 strings in tune` : '';
 }
 
 function showReading(r) {
